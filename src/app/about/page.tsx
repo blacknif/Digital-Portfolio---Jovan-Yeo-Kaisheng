@@ -13,7 +13,7 @@ import {
   Row,
   SmartLink,
 } from "@once-ui-system/core";
-import { baseURL, about, person, social } from "@/resources";
+import { baseURL, about, person, social, resume } from "@/resources";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import React from "react";
@@ -200,6 +200,25 @@ export default function About() {
                         </React.Fragment>
                       ),
                   )}
+                <Row s={{ hide: true }}>
+                  <Button
+                    href={resume}
+                    prefixIcon="document"
+                    label="Resume"
+                    size="s"
+                    weight="default"
+                    variant="secondary"
+                  />
+                </Row>
+                <Row hide s={{ hide: false }}>
+                  <IconButton
+                    size="l"
+                    href={resume}
+                    icon="document"
+                    variant="secondary"
+                    aria-label="Resume"
+                  />
+                </Row>
               </Row>
             )}
           </Column>

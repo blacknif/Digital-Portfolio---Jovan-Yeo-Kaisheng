@@ -10,7 +10,7 @@ import {
   Meta,
   Line,
 } from "@once-ui-system/core";
-import { home, about, person, baseURL, routes, work } from "@/resources";
+import { home, about, person, baseURL, routes, work, resume } from "@/resources";
 import { getPosts } from "@/utils/utils";
 import { Newsletter } from "@/components";
 import { Projects } from "@/components/work/Projects";
@@ -100,6 +100,17 @@ export default function Home() {
                 prefixIcon="email"
               >
                 Get in touch
+              </Button>
+              <Button
+                id="resume"
+                data-border="rounded"
+                href={resume}
+                variant="secondary"
+                size="m"
+                weight="default"
+                prefixIcon="document"
+              >
+                Resume
               </Button>
             </Row>
           </RevealFx>

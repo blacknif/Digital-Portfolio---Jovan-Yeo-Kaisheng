@@ -321,4 +321,7 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+// Public copy of the resume (no phone number)
+const resume = "/resume/Jovan-Yeo-Kaisheng-Resume.pdf";
+
+export { person, social, newsletter, home, about, blog, work, gallery, resume };
