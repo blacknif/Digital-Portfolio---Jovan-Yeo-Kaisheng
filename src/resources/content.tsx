@@ -56,10 +56,10 @@ const home: Home = {
   description: `Portfolio website showcasing my work as a ${person.role}`,
   headline: <>First, solve the problem. Then, write the code.</>,
   featured: {
-    display: false, // set to true once a project is published, and point href at it
+    display: true, // set to false to hide the "Featured work" badge
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">My First Project</strong>{" "}
+        <strong className="ml-4">Ah Ma, Remember or Not?</strong>{" "}
         {/* EDIT ME — name of the project you want to feature */}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
@@ -67,7 +67,7 @@ const home: Home = {
         </Text>
       </Row>
     ),
-    href: "/work/my-first-project", // EDIT ME — /work/<project-file-name>
+    href: "/work/ahma-remember-or-not", // /work/<project-file-name>
   },
   subline: (
     // EDIT ME — a short intro under the headline
@@ -179,7 +179,10 @@ const about: About = {
     title: "Awards & Hackathons",
     items: [
       // ── copy this block for each award / game jam / hackathon ──
-      { name: "H2 Games Game Jam 2025", description: <>Winner · 2nd Place</> },
+      {
+        name: "H2 GAMES x NYP Game Jam 2025",
+        description: <>2nd Place · Ah Ma, Remember or Not?</>,
+      },
       { name: "HacX! Hack for Public Safety 2025", description: <>Hackathon</> },
       { name: "SDG Open Hack 2025", description: <>Hackathon</> },
       { name: "Level Up Now Hackathon", description: <>Hackathon</> },

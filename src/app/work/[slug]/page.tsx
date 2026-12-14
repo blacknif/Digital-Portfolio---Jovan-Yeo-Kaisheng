@@ -69,6 +69,10 @@ export default async function Project({
     notFound();
   }
 
+  const hasOtherProjects = getPosts(["src", "app", "work", "projects"]).some(
+    (other) => other.slug !== post.slug,
+  );
+
   const avatars =
     post.metadata.team?.map((person) => ({
       src: person.avatar,
@@ -126,13 +130,15 @@ export default async function Project({
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
       </Column>
-      <Column fillWidth gap="40" horizontal="center" marginTop="40">
-        <Line maxWidth="40" />
-        <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-          Related projects
-        </Heading>
-        <Projects exclude={[post.slug]} range={[2]} />
-      </Column>
+      {hasOtherProjects && (
+        <Column fillWidth gap="40" horizontal="center" marginTop="40">
+          <Line maxWidth="40" />
+          <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
+            Related projects
+          </Heading>
+          <Projects exclude={[post.slug]} />
+        </Column>
+      )}
       <ScrollToHash />
     </Column>
   );
