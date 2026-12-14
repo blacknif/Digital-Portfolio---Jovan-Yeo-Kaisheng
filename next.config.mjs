@@ -22,6 +22,9 @@ const nextConfig = {
     compiler: "modern",
     silenceDeprecations: ["legacy-js-api"],
   },
+  experimental: {
+    agentUpgrade: "security",
+  },
 };
 
 export default withMDX(nextConfig);
