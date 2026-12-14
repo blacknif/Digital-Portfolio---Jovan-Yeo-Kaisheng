@@ -123,7 +123,7 @@ const about: About = {
     experiences: [
       // ── copy this block for each job / internship / CCA role ──
       {
-        company: "Dear.AI",
+        company: "Dear.AI (Virality Media)",
         timeframe: "Mar 2026 - May 2026",
         role: "Intern",
         achievements: [
