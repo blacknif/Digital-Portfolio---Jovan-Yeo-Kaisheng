@@ -2,7 +2,6 @@ import {
   Heading,
   Text,
   Button,
-  Avatar,
   RevealFx,
   Column,
   Badge,
@@ -11,7 +10,8 @@ import {
   Meta,
   Line,
 } from "@once-ui-system/core";
-import { home, about, person, baseURL, routes } from "@/resources";
+import { home, about, person, baseURL, routes, work } from "@/resources";
+import { getPosts } from "@/utils/utils";
 import { Newsletter } from "@/components";
 import { Projects } from "@/components/work/Projects";
 import { Posts } from "@/components/blog/Posts";
@@ -27,6 +27,8 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
+  const totalProjects = getPosts(["src", "app", "work", "projects"]).length;
+  const shownProjects = home.featuredProjects?.length ?? 3;
   return (
     <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
       <Schema
@@ -75,37 +77,49 @@ export default function Home() {
               {home.subline}
             </Text>
           </RevealFx>
-          <RevealFx paddingTop="12" delay={400} horizontal="center" paddingLeft="12">
-            <Button
-              id="about"
-              data-border="rounded"
-              href={about.path}
-              variant="secondary"
-              size="m"
-              weight="default"
-              arrowIcon
-            >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                    aria-hidden
-                  />
-                )}
-                {about.title}
-              </Row>
-            </Button>
+          <RevealFx paddingTop="12" delay={400} horizontal="center">
+            <Row gap="12" wrap horizontal="center">
+              <Button
+                id="work"
+                data-border="rounded"
+                href={work.path}
+                variant="primary"
+                size="m"
+                weight="default"
+                arrowIcon
+              >
+                View my work
+              </Button>
+              <Button
+                id="contact"
+                data-border="rounded"
+                href={`mailto:${person.email}`}
+                variant="secondary"
+                size="m"
+                weight="default"
+                prefixIcon="email"
+              >
+                Get in touch
+              </Button>
+            </Row>
           </RevealFx>
         </Column>
       </Column>
       <RevealFx translateY="16" delay={600}>
-        <Projects range={[1, 1]} />
+        <Projects
+          slugs={home.featuredProjects}
+          range={home.featuredProjects ? undefined : [1, 3]}
+        />
       </RevealFx>
+      {totalProjects > shownProjects && (
+        <Row fillWidth horizontal="center" style={{ marginTop: "-2.5rem" }}>
+          <Button href={work.path} variant="secondary" size="m" data-border="rounded" arrowIcon>
+            See all {totalProjects} projects
+          </Button>
+        </Row>
+      )}
       {routes["/blog"] && (
-        <Column fillWidth gap="24" marginBottom="l">
+        <Column fillWidth gap="24" marginBottom="l" marginTop="40">
           <Row fillWidth paddingRight="64">
             <Line maxWidth={48} />
           </Row>
@@ -134,7 +148,6 @@ export default function Home() {
           </Row>
         </Column>
       )}
-      <Projects range={[2]} />
       <Newsletter />
     </Column>
   );

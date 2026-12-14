@@ -20,7 +20,6 @@ import { baseURL, about, person, work } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
-import { Projects } from "@/components/work/Projects";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "work", "projects"]);
@@ -69,9 +68,14 @@ export default async function Project({
     notFound();
   }
 
-  const hasOtherProjects = getPosts(["src", "app", "work", "projects"]).some(
-    (other) => other.slug !== post.slug,
+  // Newest first, same order as the Work page
+  const allProjects = getPosts(["src", "app", "work", "projects"]).sort(
+    (a, b) =>
+      new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
   );
+  const index = allProjects.findIndex((other) => other.slug === post.slug);
+  const newer = index > 0 ? allProjects[index - 1] : undefined;
+  const older = index < allProjects.length - 1 ? allProjects[index + 1] : undefined;
 
   const avatars =
     post.metadata.team?.map((person) => ({
@@ -130,13 +134,54 @@ export default async function Project({
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
       </Column>
-      {hasOtherProjects && (
-        <Column fillWidth gap="40" horizontal="center" marginTop="40">
+      {(newer || older) && (
+        <Column fillWidth gap="24" horizontal="center" marginTop="40" maxWidth="s">
           <Line maxWidth="40" />
-          <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-            Related projects
-          </Heading>
-          <Projects exclude={[post.slug]} />
+          <Row fillWidth gap="16" s={{ direction: "column" }}>
+            {newer ? (
+              <SmartLink href={`/work/${newer.slug}`} style={{ flex: 1 }} unstyled>
+                <Column
+                  fillWidth
+                  padding="20"
+                  gap="4"
+                  radius="l"
+                  border="neutral-alpha-medium"
+                  background="surface"
+                >
+                  <Text variant="label-default-s" onBackground="neutral-weak">
+                    ← Previous project
+                  </Text>
+                  <Text variant="heading-strong-s">{newer.metadata.title}</Text>
+                </Column>
+              </SmartLink>
+            ) : (
+              <Flex flex={1} s={{ hide: true }} />
+            )}
+            {older ? (
+              <SmartLink href={`/work/${older.slug}`} style={{ flex: 1 }} unstyled>
+                <Column
+                  fillWidth
+                  padding="20"
+                  gap="4"
+                  radius="l"
+                  border="neutral-alpha-medium"
+                  background="surface"
+                  horizontal="end"
+                  align="right"
+                >
+                  <Text variant="label-default-s" onBackground="neutral-weak">
+                    Next project →
+                  </Text>
+                  <Text variant="heading-strong-s">{older.metadata.title}</Text>
+                </Column>
+              </SmartLink>
+            ) : (
+              <Flex flex={1} s={{ hide: true }} />
+            )}
+          </Row>
+          <Button href={work.path} variant="secondary" size="m" data-border="rounded" arrowIcon>
+            See all projects
+          </Button>
         </Column>
       )}
       <ScrollToHash />

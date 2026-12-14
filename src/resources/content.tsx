@@ -76,6 +76,8 @@ const home: Home = {
       ideas into <br /> playable prototypes, in game jams, hackathons and beyond.
     </>
   ),
+  // EDIT ME — projects shown on the home page, in order (file names without .mdx)
+  featuredProjects: ["temasek-a-merchants-journey", "ahma-remember-or-not", "anti-drug-jam-2026"],
 };
 
 // ─── ABOUT PAGE ─────────────────────────────────────────────────────────

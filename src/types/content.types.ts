@@ -107,6 +107,8 @@ export interface Home extends BasePageConfig {
   };
   /** The sub text which appears below the headline */
   subline: React.ReactNode;
+  /** Project slugs shown on the home page, in this order (file names in src/app/work/projects) */
+  featuredProjects?: string[];
 }
 
 /**
