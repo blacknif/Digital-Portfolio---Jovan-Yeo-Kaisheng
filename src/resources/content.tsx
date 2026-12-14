@@ -12,7 +12,7 @@ const person: Person = {
   name: "Jovan Yeo Kaisheng", // EDIT ME
   role: "Developer", // EDIT ME — e.g. "Software Engineering Student"
   avatar: "/images/avatar.jpg", // EDIT ME — replace public/images/avatar.jpg with your photo
-  email: "you@example.com", // EDIT ME
+  email: "jovanyeokaisheng@gmail.com",
   location: "Asia/Singapore", // EDIT ME — IANA time zone, e.g. 'Asia/Singapore', 'Europe/London'
   languages: ["English"], // EDIT ME — leave the array empty to hide
   locale: "en",
@@ -30,13 +30,13 @@ const social: Social = [
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/", // EDIT ME
+    link: "https://github.com/blacknif",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/", // EDIT ME
+    link: "https://www.linkedin.com/in/jovan-yeo-kaisheng/",
     essential: true,
   },
   {
