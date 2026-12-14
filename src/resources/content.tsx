@@ -54,7 +54,7 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>I make games that teach, tell stories and solve problems.</>, // EDIT ME
+  headline: <>Hi, I'm Jovan.<br />I make games.</>, // EDIT ME
   featured: {
     display: true, // set to false to hide the "Featured work" badge
     title: (
@@ -72,8 +72,8 @@ const home: Home = {
   subline: (
     // EDIT ME — a short intro under the headline
     <>
-      I'm {person.firstName}, a game development student at Nanyang Polytechnic. I turn creative
-      ideas into <br /> playable prototypes, in game jams, hackathons and beyond.
+      Game development student at Nanyang Polytechnic. Lately: a VR trading game, a few game jams
+      and some hackathons.
     </>
   ),
   // EDIT ME — projects shown on the home page, in order (file names without .mdx)
