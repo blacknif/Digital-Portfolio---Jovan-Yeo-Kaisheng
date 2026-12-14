@@ -141,6 +141,9 @@ const about: About = {
             practical workflows and user experiences.
           </>,
           <>Explored and applied emerging AI tools to improve creative production.</>,
+          <>
+            See the projects on <a href="/work/dear-ai-internship">my internship page</a>.
+          </>,
         ],
         images: [],
       },
