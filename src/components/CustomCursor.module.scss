@@ -10,60 +10,71 @@
   cursor: text !important;
 }
 
-.dot,
-.ring {
+.cursor {
   position: fixed;
   top: 0;
   left: 0;
+  width: var(--size);
+  height: var(--size);
   pointer-events: none;
   z-index: 10000;
   opacity: 0;
-  border-radius: 50%;
   will-change: transform;
+  transition: opacity 0.15s ease;
 }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  background: var(--brand-solid-strong);
-  transition: opacity 0.2s ease;
-}
-
-.ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid var(--brand-border-strong);
+.sword {
+  width: 100%;
+  height: 100%;
+  background-image: url("/cursor/flaming-sword.png");
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  transform-origin: var(--hot-x) var(--hot-y);
+  animation: flames 0.4s steps(4) infinite;
   transition:
-    transform 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.15s ease,
+    filter 0.2s ease;
 }
 
-.ring {
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  transition: opacity 0.2s ease;
+// Over links and buttons: a little bigger with a fiery glow.
+.hover .sword {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.9));
 }
 
-.ring.hover::before {
-  transform: scale(1.6);
-  background-color: var(--brand-alpha-weak);
-  border-color: var(--brand-solid-strong);
+// On click: a quick swing.
+.pressed .sword {
+  transform: rotate(-25deg);
 }
 
-.ring.pressed::before {
-  transform: scale(0.8);
+.hover.pressed .sword {
+  transform: scale(1.2) rotate(-25deg);
 }
 
-.ring.hover.pressed::before {
-  transform: scale(1.3);
-}
-
-.dot.hidden,
-.ring.hidden {
+.hidden {
   opacity: 0 !important;
+}
+
+@keyframes flames {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 133.333% 0;
+  }
+}
+
+// People who turn on reduced motion get a still sword with no swing.
+@media (prefers-reduced-motion: reduce) {
+  .sword {
+    animation: none;
+    transition: none;
+  }
+  .pressed .sword {
+    transform: none;
+  }
+  .hover.pressed .sword {
+    transform: scale(1.2);
+  }
 }
