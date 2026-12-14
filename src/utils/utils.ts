@@ -19,6 +19,7 @@ type Metadata = {
   tag?: string;
   team: Team[];
   link?: string;
+  draft?: boolean;
 };
 
 import { notFound } from "next/navigation";
@@ -28,7 +29,10 @@ function getMDXFiles(dir: string) {
     notFound();
   }
 
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
+  // Files starting with "_" are ignored, so you can keep notes or scratch files next to your posts.
+  return fs
+    .readdirSync(dir)
+    .filter((file) => path.extname(file) === ".mdx" && !file.startsWith("_"));
 }
 
 function readMDXFile(filePath: string) {
@@ -49,6 +53,7 @@ function readMDXFile(filePath: string) {
     tag: data.tag || [],
     team: data.team || [],
     link: data.link || "",
+    draft: data.draft === true,
   };
 
   return { metadata, content };
@@ -56,16 +61,21 @@ function readMDXFile(filePath: string) {
 
 function getMDXData(dir: string) {
   const mdxFiles = getMDXFiles(dir);
-  return mdxFiles.map((file) => {
-    const { metadata, content } = readMDXFile(path.join(dir, file));
-    const slug = path.basename(file, path.extname(file));
+  const showDrafts = process.env.NODE_ENV === "development";
 
-    return {
-      metadata,
-      slug,
-      content,
-    };
-  });
+  return mdxFiles
+    .map((file) => {
+      const { metadata, content } = readMDXFile(path.join(dir, file));
+      const slug = path.basename(file, path.extname(file));
+
+      return {
+        metadata,
+        slug,
+        content,
+      };
+    })
+    // Posts with `draft: true` show up while you run `npm run dev`, but are hidden on the live site.
+    .filter((post) => showDrafts || !post.metadata.draft);
 }
 
 export function getPosts(customPath = ["", "", "", ""]) {

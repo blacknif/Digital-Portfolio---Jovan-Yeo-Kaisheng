@@ -1,50 +1,42 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
+// ═══════════════════════════════════════════════════════════════════════
+//  YOUR DETAILS — edit everything in this file marked "EDIT ME".
+//  Projects and blog posts live in their own files — see README.md.
+// ═══════════════════════════════════════════════════════════════════════
+
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
-  avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
-  locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
+  firstName: "Jovan", // EDIT ME
+  lastName: "Yeo", // EDIT ME
+  name: "Jovan Yeo Kaisheng", // EDIT ME
+  role: "Developer", // EDIT ME — e.g. "Software Engineering Student"
+  avatar: "/images/avatar.jpg", // EDIT ME — replace public/images/avatar.jpg with your photo
+  email: "you@example.com", // EDIT ME
+  location: "Asia/Singapore", // EDIT ME — IANA time zone, e.g. 'Asia/Singapore', 'Europe/London'
+  languages: ["English"], // EDIT ME — leave the array empty to hide
+  locale: "en",
 };
 
 const newsletter: Newsletter = {
-  display: true,
+  display: false, // set to true if you hook up a newsletter (see once-ui.config.ts)
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>My weekly newsletter about creativity and engineering</>,
+  description: <>Occasional updates on what I'm building and learning</>,
 };
 
 const social: Social = [
-  // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
-  // Set essentials: true for links you want to show on the about page
+  // Links are automatically displayed. essential: true also shows them on the About page.
+  // Remove any you don't use. Icons available in src/resources/icons.ts
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/once-ui-system",
+    link: "https://github.com/", // EDIT ME
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/company/once-ui/",
-    essential: true,
-  },
-  {
-    name: "Instagram",
-    icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
-    essential: false,
-  },
-  {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
+    link: "https://www.linkedin.com/", // EDIT ME
     essential: true,
   },
   {
@@ -55,37 +47,40 @@ const social: Social = [
   },
 ];
 
+// ─── HOME PAGE ──────────────────────────────────────────────────────────
 const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  headline: <>Hi, I'm {person.firstName}. I build things.</>, // EDIT ME — your big one-liner
   featured: {
-    display: true,
+    display: true, // set to false to hide the "Featured work" badge
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
+        <strong className="ml-4">My First Project</strong>{" "}
+        {/* EDIT ME — name of the project you want to feature */}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
           Featured work
         </Text>
       </Row>
     ),
-    href: "/work/building-once-ui-a-customizable-design-system",
+    href: "/work/my-first-project", // EDIT ME — /work/<project-file-name>
   },
   subline: (
+    // EDIT ME — a short intro under the headline
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
-      <Text as="span" size="xl" weight="strong">
-        ONCE UI
-      </Text>
-      , where I craft intuitive <br /> user experiences. After hours, I build my own projects.
+      I'm {person.firstName}, a {person.role.toLowerCase()} based in Singapore. I enjoy turning ideas
+      into <br /> useful, well-crafted software.
     </>
   ),
 };
 
+// ─── ABOUT PAGE ─────────────────────────────────────────────────────────
+// Each section has `display` — set it to false to hide that section.
+// To add another job / school / skill, copy one { ... } block and paste it below.
 const about: About = {
   path: "/about",
   label: "About",
@@ -99,136 +94,70 @@ const about: About = {
     display: true,
   },
   calendar: {
-    display: true,
+    display: false, // set to true and add your booking link (e.g. cal.com/you) to show a "Schedule a call" button
     link: "https://cal.com",
   },
   intro: {
     display: true,
     title: "Introduction",
     description: (
+      // EDIT ME — a paragraph about who you are
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based{" "}
-        {person.role.toLowerCase()} with a passion for transforming complex challenges into simple,
-        elegant design solutions. Their work spans digital interfaces, interactive experiences, and
-        the convergence of design and technology.
+        Write a few sentences about yourself here: what you study or work on, what you're passionate
+        about, and what kind of opportunities you're looking for.
       </>
     ),
   },
   work: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Work Experience",
     experiences: [
+      // ── copy this block for each job / internship / CCA role ──
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "Company Name", // EDIT ME
+        timeframe: "2025 - Present", // EDIT ME
+        role: "Your Role", // EDIT ME
         achievements: [
-          <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
-          </>,
-          <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
-          </>,
+          <>Something you achieved or were responsible for. Numbers make it stronger.</>,
+          <>Another achievement.</>,
         ],
         images: [
-          // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
+          // optional: add images like
+          // { src: "/images/projects/project-01/cover-01.jpg", alt: "Description", width: 16, height: 9 },
         ],
-      },
-      {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
-        achievements: [
-          <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
-          </>,
-          <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
-          </>,
-        ],
-        images: [],
       },
     ],
   },
   studies: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Studies",
     institutions: [
+      // ── copy this block for each school / course ──
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
-      },
-      {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
+        name: "School / University Name", // EDIT ME
+        description: <>Course of study, years, notable achievements.</>,
       },
     ],
   },
   technical: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Technical skills",
     skills: [
+      // ── copy this block for each skill ──
       {
-        title: "Figma",
-        description: <>Able to prototype in Figma with Once UI with unnatural speed.</>,
+        title: "JavaScript / TypeScript", // EDIT ME
+        description: <>What you can do with it.</>,
         tags: [
-          {
-            name: "Figma",
-            icon: "figma",
-          },
+          { name: "JavaScript", icon: "javascript" },
+          { name: "Next.js", icon: "nextjs" },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-          {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [],
       },
       {
-        title: "Next.js",
-        description: <>Building next gen apps with Next.js + Once UI + Supabase.</>,
-        tags: [
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
-          {
-            name: "Next.js",
-            icon: "nextjs",
-          },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
-        ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
+        title: "Design", // EDIT ME
+        description: <>What you can do with it.</>,
+        tags: [{ name: "Figma", icon: "figma" }],
+        images: [],
       },
     ],
   },
@@ -237,10 +166,9 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "Writing about design and tech...",
+  title: "Writing about things I learn and build", // EDIT ME
   description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
+  // New post:  npm run new:post "My Post Title"   (creates a file in src/app/blog/posts)
 };
 
 const work: Work = {
@@ -248,8 +176,7 @@ const work: Work = {
   label: "Work",
   title: `Projects – ${person.name}`,
   description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  // New project:  npm run new:project "My Project"   (creates a file in src/app/work/projects)
 };
 
 const gallery: Gallery = {
@@ -257,8 +184,7 @@ const gallery: Gallery = {
   label: "Gallery",
   title: `Photo gallery – ${person.name}`,
   description: `A photo collection by ${person.name}`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
+  // Placeholder images — put your own in public/images/gallery and list them here
   images: [
     {
       src: "/images/gallery/horizontal-1.jpg",
