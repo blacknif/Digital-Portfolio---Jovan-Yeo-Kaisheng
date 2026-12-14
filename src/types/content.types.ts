@@ -185,6 +185,20 @@ export interface About extends BasePageConfig {
       description: React.ReactNode;
     }>;
   };
+  /** Awards, competitions, game jams and hackathons (optional) */
+  awards?: {
+    /** Whether to display the awards section */
+    display: boolean;
+    /** Title for the awards section */
+    title: string;
+    /** List of awards / events */
+    items: Array<{
+      /** Event or award name */
+      name: string;
+      /** Year, placing or a short note */
+      description: React.ReactNode;
+    }>;
+  };
   /** Technical skills section */
   technical: {
     /** Whether to display technical skills section */

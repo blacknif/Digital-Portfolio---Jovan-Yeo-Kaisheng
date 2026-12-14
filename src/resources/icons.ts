@@ -22,7 +22,16 @@ import {
   PiImageDuotone,
 } from "react-icons/pi";
 
-import { SiJavascript, SiNextdotjs, SiFigma, SiSupabase } from "react-icons/si";
+import {
+  SiJavascript,
+  SiNextdotjs,
+  SiFigma,
+  SiSupabase,
+  SiUnity,
+  SiCplusplus,
+  SiDavinciresolve,
+} from "react-icons/si";
+import { TbBrandCSharp } from "react-icons/tb";
 
 import {
   FaDiscord,
@@ -55,6 +64,10 @@ export const iconLibrary = {
   eye: HiOutlineEye,
   eyeOff: HiOutlineEyeSlash,
   github: FaGithub,
+  unity: SiUnity,
+  cplusplus: SiCplusplus,
+  csharp: TbBrandCSharp,
+  davinci: SiDavinciresolve,
   linkedin: FaLinkedin,
   x: FaX,
   twitter: FaXTwitter,

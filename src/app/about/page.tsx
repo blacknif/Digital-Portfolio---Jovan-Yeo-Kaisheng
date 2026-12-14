@@ -45,6 +45,11 @@ export default function About() {
       items: about.studies.institutions.map((institution) => institution.name),
     },
     {
+      title: about.awards?.title ?? "",
+      display: about.awards?.display ?? false,
+      items: about.awards?.items.map((award) => award.name) ?? [],
+    },
+    {
       title: about.technical.title,
       display: about.technical.display,
       items: about.technical.skills.map((skill) => skill.title),
@@ -276,6 +281,26 @@ export default function About() {
                     </Text>
                     <Text variant="heading-default-xs" onBackground="neutral-weak">
                       {institution.description}
+                    </Text>
+                  </Column>
+                ))}
+              </Column>
+            </>
+          )}
+
+          {about.awards?.display && (
+            <>
+              <Heading as="h2" id={about.awards.title} variant="display-strong-s" marginBottom="m">
+                {about.awards.title}
+              </Heading>
+              <Column fillWidth gap="l" marginBottom="40">
+                {about.awards.items.map((award, index) => (
+                  <Column key={`${award.name}-${index}`} fillWidth gap="4">
+                    <Text id={award.name} variant="heading-strong-l">
+                      {award.name}
+                    </Text>
+                    <Text variant="heading-default-xs" onBackground="neutral-weak">
+                      {award.description}
                     </Text>
                   </Column>
                 ))}

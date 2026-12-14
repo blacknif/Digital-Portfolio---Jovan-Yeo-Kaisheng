@@ -10,7 +10,7 @@ const person: Person = {
   firstName: "Jovan", // EDIT ME
   lastName: "Yeo", // EDIT ME
   name: "Jovan Yeo Kaisheng", // EDIT ME
-  role: "Developer", // EDIT ME — e.g. "Software Engineering Student"
+  role: "Game Development Student",
   avatar: "/images/avatar.jpg", // EDIT ME — replace public/images/avatar.jpg with your photo
   email: "jovanyeokaisheng@gmail.com",
   location: "Asia/Singapore", // EDIT ME — IANA time zone, e.g. 'Asia/Singapore', 'Europe/London'
@@ -54,9 +54,9 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Hi, I'm {person.firstName}. I build things.</>, // EDIT ME — your big one-liner
+  headline: <>First, solve the problem. Then, write the code.</>,
   featured: {
-    display: true, // set to false to hide the "Featured work" badge
+    display: false, // set to true once a project is published, and point href at it
     title: (
       <Row gap="12" vertical="center">
         <strong className="ml-4">My First Project</strong>{" "}
@@ -72,8 +72,8 @@ const home: Home = {
   subline: (
     // EDIT ME — a short intro under the headline
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} based in Singapore. I enjoy turning ideas
-      into <br /> useful, well-crafted software.
+      I'm {person.firstName}, a game development student at Nanyang Polytechnic. I turn creative
+      ideas into <br /> playable prototypes, in game jams, hackathons and beyond.
     </>
   ),
 };
@@ -103,8 +103,17 @@ const about: About = {
     description: (
       // EDIT ME — a paragraph about who you are
       <>
-        Write a few sentences about yourself here: what you study or work on, what you're passionate
-        about, and what kind of opportunities you're looking for.
+        I'm a passionate and driven student developer with a strong interest in game development,
+        interactive experiences, and technology-driven solutions. I enjoy turning creative ideas into
+        practical prototypes, combining technical skills with problem-solving to build experiences
+        that are engaging, meaningful, and impactful.
+        <br />
+        <br />
+        Through developing projects in Unity and taking part in game jams and hackathons, I've gained
+        experience in prototyping gameplay, exploring creative mechanics, collaborating with others,
+        and pitching. Beyond games, I'm interested in how technology, mathematics, and data-driven
+        thinking can be applied to real-world challenges, and I'm always looking for opportunities to
+        learn, contribute, and grow.
       </>
     ),
   },
@@ -114,17 +123,39 @@ const about: About = {
     experiences: [
       // ── copy this block for each job / internship / CCA role ──
       {
-        company: "Company Name", // EDIT ME
-        timeframe: "2025 - Present", // EDIT ME
-        role: "Your Role", // EDIT ME
+        company: "Dear.AI",
+        timeframe: "Mar 2026 - May 2026",
+        role: "Intern",
         achievements: [
-          <>Something you achieved or were responsible for. Numbers make it stronger.</>,
-          <>Another achievement.</>,
+          <>
+            Produced and edited video content, including filming, post-production, and visual
+            storytelling.
+          </>,
+          <>
+            Used AI prompting techniques to generate and enhance AI-assisted images and videos for
+            creative projects.
+          </>,
+          <>Developed websites and web-based applications across frontend and backend.</>,
+          <>
+            Built AI-powered applications, including chatbot solutions, by integrating AI into
+            practical workflows and user experiences.
+          </>,
+          <>Explored and applied emerging AI tools to improve creative production.</>,
         ],
-        images: [
-          // optional: add images like
-          // { src: "/images/projects/project-01/cover-01.jpg", alt: "Description", width: 16, height: 9 },
+        images: [],
+      },
+      {
+        company: "Nando's Singapore",
+        timeframe: "Dec 2023 - Feb 2024",
+        role: "Food Server",
+        achievements: [
+          <>
+            Delivered food and beverages, making sure every order was accurately matched and served
+            to the right table and customer.
+          </>,
+          <>Worked closely with the team to keep service smooth and customers happy.</>,
         ],
+        images: [],
       },
     ],
   },
@@ -134,9 +165,25 @@ const about: About = {
     institutions: [
       // ── copy this block for each school / course ──
       {
-        name: "School / University Name", // EDIT ME
-        description: <>Course of study, years, notable achievements.</>,
+        name: "Nanyang Polytechnic",
+        description: <>Diploma in Game Development and Technology · 2024 - 2027</>,
       },
+      {
+        name: "Mayflower Secondary School",
+        description: <>2020 - 2023</>,
+      },
+    ],
+  },
+  awards: {
+    display: true,
+    title: "Awards & Hackathons",
+    items: [
+      // ── copy this block for each award / game jam / hackathon ──
+      { name: "H2 Games Game Jam 2025", description: <>Winner · 2nd Place</> },
+      { name: "HacX! Hack for Public Safety 2025", description: <>Hackathon</> },
+      { name: "SDG Open Hack 2025", description: <>Hackathon</> },
+      { name: "Level Up Now Hackathon", description: <>Hackathon</> },
+      { name: "Anti-Drug Jam 2026", description: <>Game jam</> },
     ],
   },
   technical: {
@@ -145,8 +192,25 @@ const about: About = {
     skills: [
       // ── copy this block for each skill ──
       {
-        title: "JavaScript / TypeScript", // EDIT ME
-        description: <>What you can do with it.</>,
+        title: "Game Development",
+        description: (
+          <>
+            Prototyping gameplay and creative mechanics in Unity, from game jam ideas to playable
+            builds.
+          </>
+        ),
+        tags: [
+          { name: "Unity", icon: "unity" },
+          { name: "C#", icon: "csharp" },
+          { name: "C++", icon: "cplusplus" },
+        ],
+        images: [],
+      },
+      {
+        title: "Web & AI Applications",
+        description: (
+          <>Building websites, web apps and AI-powered tools such as chatbots, frontend to backend.</>
+        ),
         tags: [
           { name: "JavaScript", icon: "javascript" },
           { name: "Next.js", icon: "nextjs" },
@@ -154,9 +218,11 @@ const about: About = {
         images: [],
       },
       {
-        title: "Design", // EDIT ME
-        description: <>What you can do with it.</>,
-        tags: [{ name: "Figma", icon: "figma" }],
+        title: "Video Production",
+        description: (
+          <>Filming, editing and post-production, including AI-assisted images and video.</>
+        ),
+        tags: [],
         images: [],
       },
     ],
