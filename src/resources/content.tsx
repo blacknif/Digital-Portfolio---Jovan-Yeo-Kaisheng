@@ -59,7 +59,7 @@ const home: Home = {
     display: true, // set to false to hide the "Featured work" badge
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Ah Ma, Remember or Not?</strong>{" "}
+        <strong className="ml-4">Temasek: A Merchant's Journey</strong>{" "}
         {/* EDIT ME — name of the project you want to feature */}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
@@ -67,7 +67,7 @@ const home: Home = {
         </Text>
       </Row>
     ),
-    href: "/work/ahma-remember-or-not", // /work/<project-file-name>
+    href: "/work/temasek-a-merchants-journey", // /work/<project-file-name>
   },
   subline: (
     // EDIT ME — a short intro under the headline
@@ -183,10 +183,13 @@ const about: About = {
         name: "H2 GAMES x NYP Game Jam 2025",
         description: <>2nd Place · Ah Ma, Remember or Not?</>,
       },
-      { name: "HacX! Hack for Public Safety 2025", description: <>Hackathon · SCDF prototype</> },
+      {
+        name: "HacX! Hack for Public Safety 2025",
+        description: <>Hackathon · SCDF prototype · Sep 2025</>,
+      },
       { name: "SDG Open Hack 2025", description: <>Hackathon · Sustainable water cooling · Sep 2025</> },
       { name: "Level Up! Now Hackathon 2026", description: <>Hackathon · Aug 2026</> },
-      { name: "Anti-Drug Jam 2026", description: <>Game jam · Sep 2026</> },
+      { name: "Anti-Drug Jam 2026", description: <>Game jam · One Choice · Sep 2026</> },
     ],
   },
   technical: {

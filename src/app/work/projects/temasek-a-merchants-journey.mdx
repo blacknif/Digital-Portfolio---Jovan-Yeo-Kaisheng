@@ -1,0 +1,142 @@
+---
+title: "Temasek: A Merchant's Journey"
+publishedAt: "2026-11-01"   # EDIT ME — the real date of the final review (YYYY-MM-DD)
+summary: "My final year project: a VR history game for Secondary 1 students, made for the National Heritage Board and Ministry of Education. Players prepare a merchant ship in 14th-century Quanzhou for the voyage to Temasek. I built the player, ship selection, equipment, navigation and sailing systems, plus the core game, UI and scene-flow architecture."
+images:
+  - "/images/projects/temasek-a-merchants-journey/cover.jpg"
+  - "/images/projects/temasek-a-merchants-journey/final-harbour-2.jpg"
+  - "/images/projects/temasek-a-merchants-journey/sinan-junk.jpg"
+  - "/images/projects/temasek-a-merchants-journey/final-harbour-3.jpg"
+  - "/images/projects/temasek-a-merchants-journey/main-menu.jpg"
+team:
+  - name: "Jovan Yeo Kaisheng"
+    role: "Programmer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/jovan-yeo-kaisheng/"
+link: ""
+draft: false
+---
+
+## Overview
+
+**Temasek: A Merchant's Journey** is a VR educational game built as my final year project at Nanyang Polytechnic, for clients the **National Heritage Board (NHB)** and the **Ministry of Education (MOE)**.
+
+> "Every great voyage begins with a single departure. Step into the bustling port of 14th-century Quanzhou and experience the preparations that set ancient maritime trade in motion!"
+
+Players explore a historically recreated Quanzhou harbour, choose the right ship, barter cargo and pick the right equipment and supplies before setting sail for Temasek, learning about maritime trade, monsoon navigation and the connections that shaped early Singapore along the way.
+
+## Game Trailer
+
+<video
+  src="/images/projects/temasek-a-merchants-journey/trailer.mp4"
+  poster="/images/projects/temasek-a-merchants-journey/trailer-poster.jpg"
+  controls
+  playsInline
+  preload="metadata"
+  style={{ width: "100%", borderRadius: "12px", marginBottom: "16px" }}
+/>
+
+## The Problem
+
+The game supports **Secondary 1 History, Chapter 1**. Teachers find it hard to engage students with the chapter because of limited historical sources, and students:
+
+- often confuse historical periods,
+- find monsoon winds and maritime trade too abstract,
+- struggle with imports, exports and barter trade.
+
+The goal was an immersive resource that complements classroom teaching, so students learn by observing, questioning and doing.
+
+## Gameplay
+
+<Media src="/images/projects/temasek-a-merchants-journey/scene-1-harbour.mp4" autoplay loop aspectRatio="16 / 9" radius="m" marginBottom="16" />
+
+**Scene 1: Quanzhou Harbour.** Players arrive on the dock and gaze around the harbour to discover its multicultural landmarks, like Kaiyuan Temple and Qingjing Mosque.
+
+<Media src="/images/projects/temasek-a-merchants-journey/scene-1-5-ship-selection.mp4" autoplay loop aspectRatio="16 / 9" radius="m" marginBottom="16" />
+
+**Scene 1.5: Ship Selection.** Players pull a ship out of a scroll and place it on the water. The right choice is a Chinese Sinan junk; choose the modern steamship and it dissolves, with an explanation of why.
+
+<Media src="/images/projects/temasek-a-merchants-journey/scene-2-cargo.mp4" autoplay loop aspectRatio="16 / 9" radius="m" marginBottom="16" />
+
+**Scene 2: Barter Cargo.** Players unload cargo onto the dock to trade. Each item comes with a voiced description of its use and history; the wrong cargo goes back to the ship.
+
+<Media src="/images/projects/temasek-a-merchants-journey/scene-3-equipment.mp4" autoplay loop aspectRatio="16 / 9" radius="m" marginBottom="16" />
+
+**Scene 3: Equipment & Supplies.** Before setting sail, players pick the right equipment and supplies from scrolls. Correct items fly onto the ship and get stamped; wrong ones dissolve.
+
+![Gameplay flow](/images/projects/temasek-a-merchants-journey/gameplay-flow.jpg)
+
+## My Role
+
+I was one of two programmers, alongside three artists. My work:
+
+**Mechanics**
+- Player system
+- Ship selection system
+- Equipment & supplies system
+- Navigation system
+- Sailing system, incense, rope-pulling and Geng Lu Bu interactions
+
+**Core systems**
+- Game management system
+- UI management system
+- Scene flow system
+- Inactivity system
+
+**Also**: visual and audio cues, playtesting, optimisation and polishing.
+
+![Player interactions: move, grab, UI interact and turn](/images/projects/temasek-a-merchants-journey/player-interactions.jpg)
+
+![Ship selection](/images/projects/temasek-a-merchants-journey/ship-selection.jpg)
+
+![Equipment and supplies](/images/projects/temasek-a-merchants-journey/equipment-and-supplies.jpg)
+
+![Navigation system](/images/projects/temasek-a-merchants-journey/navigation-system.jpg)
+
+### Under the hood
+
+- **Game management**: a Game Manager driven by ScriptableObjects (SceneFlowSO and FlowStepSO) steps players through each objective, enabling interactions, hints and UI with runtime Unity Events.
+- **UI system**: a UIManager tracks every panel by ID; panels inherit from a reusable `BasePanel` class with fade animations, and UISO ScriptableObjects fill in text, images, videos and buttons from reusable building blocks.
+- **Inactivity system**: watches head movement and controller input, and resets to the main menu after 3 minutes without activity, so the game is always ready for the next student.
+
+![Game management system](/images/projects/temasek-a-merchants-journey/game-management.jpg)
+
+![UI system](/images/projects/temasek-a-merchants-journey/ui-system.jpg)
+
+![Inactivity system](/images/projects/temasek-a-merchants-journey/inactivity-system.jpg)
+
+### Prototypes for the next scenes
+
+I also prototyped mechanics for Scenes 4–6, to be continued by the next batch: pulling ropes to open the sails before setting off, and an incense burner that speeds up in-game time 50× while sailing, alongside the Geng Lu Bu sea-faring manual.
+
+![Sailing prototype](/images/projects/temasek-a-merchants-journey/sailing-prototype.jpg)
+
+![Incense and Geng Lu Bu prototype](/images/projects/temasek-a-merchants-journey/incense-geng-lu-bu.jpg)
+
+## Playtesting and Iteration
+
+We playtested with about 20 students, clients and lecturers in 10–20 minute individual sessions, and met NHB and MOE in weeks 5, 8 and 10. Players loved interacting with objects and the soundscape, and learnt about 14th-century Quanzhou, but some were lost in the gaze section and Scene 2.
+
+Changes we made included:
+
+- clearer guidance: outlines and hover effects on landmarks and interactables, haptic feedback, and tutorial videos that show both controls and instructions;
+- a faster flow: unnecessary steps removed, a shorter dock and quicker voice lines;
+- grabbing as a toggle instead of hold, and only one item at a time, so voice lines don't overlap;
+- more 3D audio, VFX trails, smoke and dissolve effects, with audio balanced so voice lines come first;
+- a standard UI theme, collision fixes and 5 correct cargo to barter instead of 1.
+
+![Playtest findings](/images/projects/temasek-a-merchants-journey/playtest-findings.jpg)
+
+## Technologies Used
+
+- **Unity** and **C#**, for VR.
+- **ScriptableObjects** for data-driven game flow and UI.
+
+## The Team
+
+- **Programmers**: Josline Choo Kuan Qin, Jovan Yeo Kaisheng
+- **Artists**: Gabrielle Angelica Pereira, Hany Rizqah Binte Hairunisham, Wee Hong Xiang
+- **Supervisors**: Mr. Ernest Quek, Mr. Stanley Haryoto, Mr. Chia Kian An
+- **Clients**: National Heritage Board and Ministry of Education
+
+![Quanzhou harbour in the final game](/images/projects/temasek-a-merchants-journey/final-harbour-1.jpg)
