@@ -11,6 +11,7 @@ import {
   Meta,
   Schema,
   Row,
+  SmartLink,
 } from "@once-ui-system/core";
 import { baseURL, about, person, social } from "@/resources";
 import TableOfContents from "@/components/about/TableOfContents";
@@ -296,9 +297,22 @@ export default function About() {
               <Column fillWidth gap="l" marginBottom="40">
                 {about.awards.items.map((award, index) => (
                   <Column key={`${award.name}-${index}`} fillWidth gap="4">
-                    <Text id={award.name} variant="heading-strong-l">
-                      {award.name}
-                    </Text>
+                    <Row gap="12" vertical="center" wrap>
+                      <Text id={award.name} variant="heading-strong-l">
+                        {award.href ? (
+                          <SmartLink href={award.href} suffixIcon="arrowRight">
+                            {award.name}
+                          </SmartLink>
+                        ) : (
+                          award.name
+                        )}
+                      </Text>
+                      {award.highlight && (
+                        <Tag size="l" scheme="brand">
+                          {award.highlight}
+                        </Tag>
+                      )}
+                    </Row>
                     <Text variant="heading-default-xs" onBackground="neutral-weak">
                       {award.description}
                     </Text>

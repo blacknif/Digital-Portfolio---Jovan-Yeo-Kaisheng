@@ -20,6 +20,8 @@ interface ProjectCardProps {
   description: string;
   avatars: { src: string; "aria-label"?: string }[];
   link: string;
+  /** Quick facts shown above the description, e.g. ["VR", "Unity", "2026"] */
+  facts?: string[];
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -30,6 +32,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   description,
   avatars,
   link,
+  facts = [],
 }) => {
   return (
     <Column fillWidth gap="m">
@@ -57,9 +60,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </Heading>
           </Flex>
         )}
-        {(avatars?.length > 0 || description?.trim() || hasContent) && (
+        {(avatars?.length > 0 || description?.trim() || hasContent || facts.length > 0) && (
           <Column flex={7} gap="16">
             {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
+            {facts.length > 0 && (
+              <Text variant="label-default-s" onBackground="brand-weak">
+                {facts.join(" · ")}
+              </Text>
+            )}
             {description?.trim() && (
               <Text wrap="balance" variant="body-default-s" onBackground="neutral-weak">
                 {description}

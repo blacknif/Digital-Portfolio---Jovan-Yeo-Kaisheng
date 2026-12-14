@@ -54,7 +54,7 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>First, solve the problem. Then, write the code.</>,
+  headline: <>I make games that teach, tell stories and solve problems.</>, // EDIT ME
   featured: {
     display: true, // set to false to hide the "Featured work" badge
     title: (
@@ -184,17 +184,33 @@ const about: About = {
     title: "Awards & Hackathons",
     items: [
       // ── copy this block for each award / game jam / hackathon ──
+      // href: link to the project page (optional) · highlight: a badge like "2nd Place" (optional)
       {
         name: "H2 GAMES x NYP Game Jam 2025",
-        description: <>2nd Place · Ah Ma, Remember or Not?</>,
+        description: <>Game jam · Ah Ma, Remember or Not? · Oct 2025</>,
+        href: "/work/ahma-remember-or-not",
+        highlight: "2nd Place",
       },
       {
         name: "HacX! Hack for Public Safety 2025",
         description: <>Hackathon · SCDF firefighter gear · Sep 2025</>,
+        href: "/work/hacx-hack-for-public-safety-2025",
       },
-      { name: "SDG Open Hack 2025", description: <>Hackathon · Sustainable water cooling · Sep 2025</> },
-      { name: "Level Up! Now Hackathon 2026", description: <>Hackathon · Aug 2026</> },
-      { name: "Anti-Drug Jam 2026", description: <>Game jam · One Choice · Sep 2026</> },
+      {
+        name: "SDG Open Hack 2025",
+        description: <>Hackathon · Sustainable water cooling · Sep 2025</>,
+        href: "/work/sdg-open-hack-2025",
+      },
+      {
+        name: "Level Up! Now Hackathon 2026",
+        description: <>Hackathon · Game pitch · Aug 2026</>,
+        href: "/work/level-up-now-hackathon",
+      },
+      {
+        name: "Anti-Drug Jam 2026",
+        description: <>Game jam · One Choice · Sep 2026</>,
+        href: "/work/anti-drug-jam-2026",
+      },
     ],
   },
   technical: {

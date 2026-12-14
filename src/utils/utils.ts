@@ -20,6 +20,10 @@ type Metadata = {
   team: Team[];
   link?: string;
   draft?: boolean;
+  /** Project category, used by the filter on the Work page */
+  category?: string;
+  /** Quick facts shown on the project card, e.g. ["VR", "Unity", "2026"] */
+  facts?: string[];
 };
 
 import { notFound } from "next/navigation";
@@ -54,6 +58,8 @@ function readMDXFile(filePath: string) {
     team: data.team || [],
     link: data.link || "",
     draft: data.draft === true,
+    category: data.category || "",
+    facts: Array.isArray(data.facts) ? data.facts.map(String) : [],
   };
 
   return { metadata, content };

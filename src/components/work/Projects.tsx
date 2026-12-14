@@ -47,6 +47,7 @@ export function Projects({ range, exclude, slugs }: ProjectsProps) {
             })) || []
           }
           link={post.metadata.link || ""}
+          facts={post.metadata.facts}
         />
       ))}
     </Column>

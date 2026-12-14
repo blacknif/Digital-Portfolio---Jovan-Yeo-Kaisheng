@@ -199,6 +199,10 @@ export interface About extends BasePageConfig {
       name: string;
       /** Year, placing or a short note */
       description: React.ReactNode;
+      /** Optional link to the project page, e.g. "/work/ahma-remember-or-not" */
+      href?: string;
+      /** Optional highlight badge, e.g. "2nd Place" */
+      highlight?: string;
     }>;
   };
   /** Technical skills section */
