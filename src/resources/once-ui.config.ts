@@ -100,44 +100,11 @@ const dataStyle: DataStyleConfig = {
 };
 
 const effects: EffectsConfig = {
-  mask: {
-    cursor: false,
-    x: 50,
-    y: 0,
-    radius: 100,
-  },
-  gradient: {
-    display: false,
-    opacity: 100,
-    x: 50,
-    y: 60,
-    width: 100,
-    height: 50,
-    tilt: 0,
-    colorStart: "accent-background-strong",
-    colorEnd: "page-background",
-  },
-  dots: {
-    display: true,
-    opacity: 40,
-    size: "2",
-    color: "brand-background-strong",
-  },
-  grid: {
-    display: false,
-    opacity: 100,
-    color: "neutral-alpha-medium",
-    width: "0.25rem",
-    height: "0.25rem",
-  },
-  lines: {
-    display: false,
-    opacity: 100,
-    color: "neutral-alpha-weak",
-    size: "16",
-    thickness: 1,
-    angle: 45,
-  },
+  mask: { cursor: true, x: 50, y: 0, radius: 60 },
+  gradient: { display: true, opacity: 40, x: 50, y: 0, width: 80, height: 50, tilt: 0, colorStart: "brand-background-strong", colorEnd: "page-background" },
+  dots: { display: false, opacity: 40, size: "2", color: "brand-background-strong" },
+  grid: { display: true, opacity: 60, color: "neutral-alpha-medium", width: "2rem", height: "2rem" },
+  lines: { display: false, opacity: 100, color: "neutral-alpha-weak", size: "16", thickness: 1, angle: 45 },
 };
 
 // Newsletter signups go straight into your Aveiro audience (https://www.aveiro.app),
