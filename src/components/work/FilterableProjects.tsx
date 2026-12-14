@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, Column, Row } from "@once-ui-system/core";
-import { ProjectCard } from "@/components";
+import { ProjectCard } from "@/components/ProjectCard";
 
 export interface FilterableProject {
   slug: string;

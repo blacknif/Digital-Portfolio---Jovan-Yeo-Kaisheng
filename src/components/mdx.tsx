@@ -1,5 +1,6 @@
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
+import { getImageSize } from "@/utils/imageSize";
 import { slugify as transliterate } from "transliteration";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -64,8 +65,12 @@ function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
     return null;
   }
 
+  // Reserve the image's real shape so the page does not jump as it loads.
+  const size = getImageSize(src);
+
   return (
     <Media
+      aspectRatio={size ? `${size.width} / ${size.height}` : undefined}
       marginTop="8"
       marginBottom="16"
       enlarge

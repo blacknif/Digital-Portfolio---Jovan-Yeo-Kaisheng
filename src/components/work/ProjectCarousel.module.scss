@@ -1,0 +1,122 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--neutral-alpha-weak);
+  background: var(--neutral-alpha-weak);
+  isolation: isolate;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.visible {
+  opacity: 1;
+  z-index: 1;
+}
+
+.backdrop {
+  object-fit: cover;
+  filter: blur(24px) saturate(1.2);
+  transform: scale(1.15);
+  opacity: 0.6;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.control {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--static-space-16);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.left {
+  left: 0;
+  transform: translateX(-0.5rem);
+}
+
+.right {
+  right: 0;
+  transform: translateX(0.5rem);
+}
+
+.frame:hover .control,
+.frame:focus-within .control {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Touch screens have no hover, so keep the arrows visible there. */
+@media (hover: none) {
+  .control {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.indicators {
+  display: flex;
+  gap: 4px;
+  padding: 0 var(--static-space-12);
+}
+
+.indicator {
+  flex: 1;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:hover .bar,
+  &:focus-visible .bar {
+    background: var(--neutral-alpha-strong);
+  }
+}
+
+.bar,
+.activeBar {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.bar {
+  background: var(--neutral-alpha-medium);
+}
+
+.activeBar {
+  background: var(--neutral-on-background-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .control {
+    transition: none;
+  }
+}

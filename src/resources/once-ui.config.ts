@@ -14,7 +14,7 @@ import {
 import { home, person, social } from "./content";
 
 // EDIT ME — replace with your own domain once deployed; it is used for SEO in meta tags and schema
-const baseURL: string = "https://magic-portfolio-demo.vercel.app";
+const baseURL: string = "https://digitalportfolio-jade.vercel.app";
 
 const routes: RoutesConfig = {
   "/": true,
