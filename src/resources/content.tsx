@@ -185,7 +185,7 @@ const about: About = {
       },
       {
         name: "HacX! Hack for Public Safety 2025",
-        description: <>Hackathon · SCDF prototype · Sep 2025</>,
+        description: <>Hackathon · SCDF firefighter gear · Sep 2025</>,
       },
       { name: "SDG Open Hack 2025", description: <>Hackathon · Sustainable water cooling · Sep 2025</> },
       { name: "Level Up! Now Hackathon 2026", description: <>Hackathon · Aug 2026</> },
