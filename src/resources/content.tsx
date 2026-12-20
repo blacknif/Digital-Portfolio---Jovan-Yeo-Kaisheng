@@ -222,13 +222,15 @@ const about: About = {
         description: (
           <>
             Prototyping gameplay and creative mechanics in Unity, from game jam ideas to playable
-            builds.
+            builds, including VR games and online co-op multiplayer.
           </>
         ),
         tags: [
           { name: "Unity", icon: "unity" },
           { name: "C#", icon: "csharp" },
           { name: "C++", icon: "cplusplus" },
+          { name: "Unity XR Interaction Toolkit (VR)" },
+          { name: "FishNet (multiplayer)" },
         ],
         images: [],
       },
